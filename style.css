@@ -1,0 +1,239 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background: linear-gradient(270deg,#ff9a9e,#fad0c4,#ffdde1);
+
+background-size:600% 600%;
+
+animation:bgMove 10s infinite alternate;
+
+overflow:hidden;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+
+}
+
+.container{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+text-align:center;
+
+max-width:400px;
+
+width:90%;
+
+}
+
+h1{
+
+color:#ff4d6d;
+
+margin-bottom:15px;
+
+font-size:26px;
+
+}
+
+.papa-photo{
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:6px solid #ff4d6d;
+
+margin:15px 0;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+
+transition:0.5s;
+
+}
+
+.papa-photo:hover{
+
+transform:scale(1.1) rotate(3deg);
+
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+
+}
+
+.message{
+
+font-size:15px;
+
+margin:15px 0;
+
+line-height:1.5;
+
+color:#333;
+
+}
+
+button{
+
+padding:12px 25px;
+
+font-size:16px;
+
+border:none;
+
+border-radius:10px;
+
+background:#ff4d6d;
+
+color:white;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:0 0 10px #ff4d6d;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 20px #ff4d6d;
+
+}
+
+.typing{
+
+font-size:20px;
+
+margin-top:20px;
+
+color:#444;
+
+min-height:40px;
+
+}
+
+/* balloons */
+
+.balloon{
+
+position:fixed;
+
+bottom:-100px;
+
+width:40px;
+
+height:50px;
+
+border-radius:50%;
+
+animation:float 8s linear infinite;
+
+opacity:0.7;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-120vh);
+}
+
+}
+#intro{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:black;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:32px;
+
+z-index:9999;
+
+animation:fadeOut 3s forwards;
+
+animation-delay:3s;
+
+}
+
+#introText{
+
+opacity:0;
+
+animation:fadeIn 2s forwards;
+
+}
+
+@keyframes fadeIn{
+
+0%{opacity:0;}
+100%{opacity:1;}
+
+}
+
+@keyframes fadeOut{
+
+0%{opacity:1;}
+100%{opacity:0; visibility:hidden;}
+
+}
+
+/* mobile */
+
+@media(max-width:500px){
+
+h1{font-size:22px;}
+
+.papa-photo{
+width:140px;
+height:140px;
+}
+
+}
